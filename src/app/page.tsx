@@ -1,4 +1,3 @@
-
 import HeroSection from "./components/sections/HeroSection";
 import HomeDetailsSection from "./components/sections/HomeDetailsSection";
 import CategoriesSection from "./components/sections/CategoriesSection";

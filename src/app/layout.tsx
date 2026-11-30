@@ -24,7 +24,10 @@ const playfair = Playfair_Display({
 });
 
 const restaurantSchema =
-  publicSiteUrl && !restaurantConfig.demoMode && restaurantConfig.contact.phone && restaurantConfig.contact.address
+  publicSiteUrl &&
+  !restaurantConfig.demoMode &&
+  restaurantConfig.contact.phone &&
+  restaurantConfig.contact.address
     ? {
         "@context": "https://schema.org",
         "@type": "Restaurant",
@@ -43,7 +46,9 @@ const restaurantSchema =
         },
         ...(restaurantConfig.socialLinks
           ? {
-              sameAs: Object.values(restaurantConfig.socialLinks).filter(Boolean),
+              sameAs: Object.values(restaurantConfig.socialLinks).filter(
+                Boolean,
+              ),
             }
           : {}),
         hasMenu: `${publicSiteUrl}/menu`,
@@ -51,6 +56,10 @@ const restaurantSchema =
     : null;
 
 export const metadata: Metadata = {
+  verification: {
+    google: "Qj0ZDLgNFH-5exlu2zyERoNaIGXado5hjPrm_zUWkdE",
+  },
+
   ...(deploymentSiteUrl ? { metadataBase: new URL(deploymentSiteUrl) } : {}),
   ...(publicSiteUrl ? { alternates: { canonical: publicSiteUrl } } : {}),
   title: {
@@ -60,7 +69,11 @@ export const metadata: Metadata = {
   description: restaurantConfig.description,
   applicationName: restaurantConfig.name,
   icons: {
-    icon: { url: "/logo/foodies-hub-icon.png", type: "image/png", sizes: "256x256" },
+    icon: {
+      url: "/logo/foodies-hub-icon.png",
+      type: "image/png",
+      sizes: "256x256",
+    },
     apple: "/logo/foodies-hub-icon.png",
   },
   openGraph: {
@@ -70,14 +83,25 @@ export const metadata: Metadata = {
     description: restaurantConfig.description,
     ...(publicSiteUrl ? { url: publicSiteUrl } : {}),
     ...(deploymentSiteUrl
-      ? { images: [{ url: restaurantConfig.socialPreviewImage, width: 1200, height: 630, alt: restaurantConfig.name }] }
+      ? {
+          images: [
+            {
+              url: restaurantConfig.socialPreviewImage,
+              width: 1200,
+              height: 630,
+              alt: restaurantConfig.name,
+            },
+          ],
+        }
       : {}),
   },
   twitter: {
     card: "summary_large_image",
     title: `${restaurantConfig.name} | ${restaurantConfig.tagline}`,
     description: restaurantConfig.description,
-    ...(deploymentSiteUrl ? { images: [restaurantConfig.socialPreviewImage] } : {}),
+    ...(deploymentSiteUrl
+      ? { images: [restaurantConfig.socialPreviewImage] }
+      : {}),
   },
   robots: publicSiteUrl
     ? { index: true, follow: true }
@@ -97,7 +121,10 @@ export default function RootLayout({
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify(restaurantSchema).replace(/</g, "\\u003c"),
+                __html: JSON.stringify(restaurantSchema).replace(
+                  /</g,
+                  "\\u003c",
+                ),
               }}
             />
           )}
