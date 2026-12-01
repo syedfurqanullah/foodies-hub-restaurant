@@ -57,7 +57,7 @@ const restaurantSchema =
 
 export const metadata: Metadata = {
   verification: {
-    google: "Qj0ZDLgNFH-5exlu2zyERoNaIGXado5hjPrm_zUWkdE",
+    google: "Bg2MH5l95u-taqeEl3_VivSTTkfd_oU31s76CFwBCqg",
   },
 
   ...(deploymentSiteUrl ? { metadataBase: new URL(deploymentSiteUrl) } : {}),
