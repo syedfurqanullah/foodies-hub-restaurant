@@ -3,7 +3,7 @@ import { restaurantConfig } from "./components/config/restaurant";
 
 const configuredSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://foodies-hub-restaurant.vercel.app";
+  "https://foodieshub-pk.vercel.app";
 
 export const deploymentSiteUrl = (() => {
   if (!configuredSiteUrl) return undefined;
